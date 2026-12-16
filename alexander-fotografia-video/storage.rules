@@ -1,0 +1,14 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /sessions/{sessionId}/{fileName} {
+      allow read: if firestore.get(
+        /databases/(default)/documents/sessions/$(sessionId)
+      ).data.public == true;
+      allow create, update: if request.auth != null &&
+        request.resource.size <= 100 * 1024 * 1024 &&
+        request.resource.contentType.matches('(image|video)/.*');
+      allow delete: if request.auth != null;
+    }
+  }
+}

@@ -9,6 +9,19 @@ import {
   deleteDoc,
 } from "firebase/firestore";
 
+export type Session = {
+  id: string;
+  clientName: string;
+  date: string;
+  public: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export type SessionUpdate = Partial<
+  Pick<Session, "clientName" | "date" | "public">
+>;
+
 export const createSession = async (data: {
   clientName: string;
   date: string;
@@ -32,18 +45,18 @@ export const createSession = async (data: {
   
 };
 
-export const getSessions = async () => {
+export const getSessions = async (): Promise<Session[]> => {
   
   const ref = collection(db, "sessions");
   const snapshot = await getDocs(ref);
  
   return snapshot.docs.map((docItem) => ({
     id: docItem.id,
-    ...docItem.data(),
+    ...(docItem.data() as Omit<Session, "id">),
   }));
 };
 
-export const updateSession = async (id: string, data: any) => {
+export const updateSession = async (id: string, data: SessionUpdate) => {
   const ref = doc(db, "sessions", id);
   await updateDoc(ref, {
     ...data,

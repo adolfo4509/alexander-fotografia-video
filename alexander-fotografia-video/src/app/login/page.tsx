@@ -9,8 +9,8 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-const [loading, setLoading] = useState(false);
-  const handleLogin = async (e: React.FormEvent) => {
+  const [loading, setLoading] = useState(false);
+  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
   setLoading(true);
 
@@ -21,20 +21,21 @@ const [loading, setLoading] = useState(false);
     const token = await userCredential?.user.getIdToken();
 
     // Enviar token al servidor para crear cookie HTTPOnly
-   await fetch("/api/setSessions", {
-  method: "POST",
-  credentials: "include",
-  headers: {
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify({ token }),
-});
+    const sessionResponse = await fetch("/api/setSessions", {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ token }),
+    });
 
-    
-window.location.href = "/sessions";
+    if (!sessionResponse.ok) {
+      throw new Error("No fue posible iniciar la sesión");
+    }
 
-
-  } catch (err) {
+    router.push("/sessions");
+  } catch {
     setError("Credenciales incorrectas");
   } finally {
     setLoading(false);
@@ -42,37 +43,27 @@ window.location.href = "/sessions";
 };
 
   return (
-    <section className="space-y-4 max-w-md mx-auto mt-10">
-      <h2 className="text-2xl font-bold">Iniciar sesión</h2>
+    <section className="login-wrap">
+      <div className="login-card">
+        <p className="eyebrow">Panel del estudio</p>
+        <h1 className="page-heading">Bienvenido.</h1>
+        <p className="page-description">Inicia sesión para administrar tus colecciones y agenda.</p>
 
-      <form className="space-y-3">
-        <input
-          type="email"
-          placeholder="Correo"
-          className="w-full p-2 rounded bg-slate-800"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-
-        <input
-          type="password"
-          placeholder="Contraseña"
-          className="w-full p-2 rounded bg-slate-800"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-
-        {error && <p className="text-red-400">{error}</p>}
-
-        <button
-          type="submit"
-          className="bg-indigo-600 px-4 py-2 rounded text-white w-full"
-          disabled={loading}
-          onClick={handleLogin}
-        >
-          {loading ? "Entrando..." : "Entrar"}
-        </button>
-      </form>
+        <form className="login-form" onSubmit={handleLogin}>
+          <label className="form-label">
+            Correo electrónico
+            <input required type="email" autoComplete="email" placeholder="tu@estudio.com" className="form-field" value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+          <label className="form-label">
+            Contraseña
+            <input required type="password" autoComplete="current-password" placeholder="Tu contraseña" className="form-field" value={password} onChange={(e) => setPassword(e.target.value)} />
+          </label>
+          {error && <p role="alert" className="status-message status-message-error">{error}</p>}
+          <button type="submit" className="primary-button" disabled={loading}>
+            {loading ? "Entrando..." : "Iniciar sesión"}
+          </button>
+        </form>
+      </div>
     </section>
   );
 }

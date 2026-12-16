@@ -1,24 +1,21 @@
 import Header from "@/components/Header";
-import { cookies } from "next/headers";
-import { redirect } from 'next/navigation'
 import "./globals.css";
 import React from "react";
 export const metadata = {
-  title: "Foto Estudio Alexander",
-  description: "Gestión fotográfica en la nube",
+  title: "Alexander — Fotografía y Video",
+  description: "Fotografía, video y galerías para momentos que merecen quedarse.",
 };
 
-export default async function RootLayout({ children }: { readonly children: React.ReactNode }) {
-  const session = await cookies();
-if (!session) {
-    redirect("/login");
-  }
- 
+export default function RootLayout({ children }: { readonly children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className="bg-slate-900 text-slate-100">
+      <body>
         <Header />
-        <main className="p-4 max-w-5xl mx-auto">{children}</main>
+        <main className="site-main">{children}</main>
+        <footer className="site-footer">
+          <span>© {new Date().getFullYear()} Alexander Fotografía y Video</span>
+          <span>Hecho para conservar lo que importa.</span>
+        </footer>
       </body>
     </html>
   );

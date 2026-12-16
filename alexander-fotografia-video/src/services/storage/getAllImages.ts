@@ -1,4 +1,4 @@
-import { getStorage, ref, listAll, getDownloadURL } from "firebase/storage";
+import { ref, listAll, getDownloadURL } from "firebase/storage";
 import { storage } from "@/lib/firebase"; // tu inicialización
 
 

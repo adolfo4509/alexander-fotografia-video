@@ -1,6 +1,6 @@
 # Alexander Fotografía y Video
 
-Aplicación web para gestionar sesiones fotográficas, consultar el catálogo de servicios y administrar galerías de imágenes.
+Aplicación web para una tienda de fotografía y video. Los clientes pueden consultar galerías públicas y solicitar citas; el administrador gestiona sesiones, archivos y disponibilidad mensual.
 
 ## Tecnologías
 
@@ -67,7 +67,26 @@ src/
 └── services/               # Servicios de autenticación y persistencia
     └── storage/            # Operaciones relacionadas con Firebase Storage
 
- # Responsabilidades principales
+## MVP disponible
+
+- **Reservas públicas** en `/reservar`: el cliente elige un horario disponible y envía sus datos de contacto. Solo se ofrecen turnos de 30 minutos de lunes a viernes, de 08:00 a 17:00 (último turno, termina a las 17:30), con pausa de almuerzo de 12:00 a 14:00.
+- **Agenda de administración** en `/agenda`: el administrador añade o elimina horarios libres, consulta las citas del mes y copia el enlace público de reservas.
+- **Sesiones y galerías**: desde `/sessions` se crean sesiones y se comparte o descomparte cada galería. En `/gallery/[sessionId]` se suben y eliminan fotos y videos; los clientes consultan galerías públicas desde `/catalog`.
+- Las reservas usan una transacción de Firestore para impedir que dos clientes reserven el mismo horario simultáneamente. La tienda puede contactar al cliente para confirmar los detalles.
+
+### Configuración de acceso en Firebase
+
+1. Habilita Email/Password en Firebase Authentication y crea la cuenta del administrador. En este MVP, toda cuenta autenticada tiene permisos de administración; no habilites el registro público.
+2. Despliega las reglas incluidas en `firestore.rules` y `storage.rules` al mismo proyecto configurado en `.env.local`:
+
+   ```sh
+   npx firebase-tools deploy --only firestore:rules,storage
+   ```
+
+3. En Storage, habilita la integración de reglas con Firestore si Firebase la solicita. Las galerías solo son legibles para clientes cuando la sesión está marcada como pública.
+4. El límite de carga configurado es 100 MB por foto o video. Para producción, revisa cuotas y costos de Firebase Storage.
+
+## Responsabilidades principales
 src/app: contiene las páginas y rutas de la aplicación.
 src/components: contiene componentes reutilizables de la interfaz.
 src/hooks: contiene lógica reutilizable basada en hooks de React.
