@@ -74,7 +74,7 @@ a {
   min-height: 78px;
   width: min(100% - 48px, 1360px);
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
   gap: 24px;
   margin-inline: auto;
 }
@@ -165,7 +165,9 @@ a {
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  transition: background 160ms ease, color 160ms ease;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
 }
 
 .nav-cta:hover {
@@ -251,7 +253,9 @@ a {
   outline: none;
   background: var(--surface);
   color: var(--foreground);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .form-field:focus {
@@ -277,7 +281,9 @@ a {
   letter-spacing: 0.11em;
   text-align: center;
   text-transform: uppercase;
-  transition: background 160ms ease, border-color 160ms ease;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
 }
 
 .primary-button:hover:not(:disabled) {
@@ -299,7 +305,9 @@ a {
   letter-spacing: 0.09em;
   text-align: center;
   text-transform: uppercase;
-  transition: border-color 160ms ease, background 160ms ease;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
 }
 
 .secondary-button:hover {
@@ -397,7 +405,9 @@ a {
   aspect-ratio: 1;
   border: 1px solid rgb(255 255 255 / 25%);
   border-radius: 50%;
-  box-shadow: 0 0 0 26px rgb(255 255 255 / 5%), 0 0 0 56px rgb(255 255 255 / 4%);
+  box-shadow:
+    0 0 0 26px rgb(255 255 255 / 5%),
+    0 0 0 56px rgb(255 255 255 / 4%);
 }
 
 .home-art-image {
@@ -516,7 +526,9 @@ a {
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--surface);
-  transition: border-color 180ms ease, transform 180ms ease;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
 }
 
 .portfolio-card:hover {
@@ -660,7 +672,10 @@ a {
   background: transparent;
   color: var(--foreground);
   font-size: 12px;
-  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    color 150ms ease;
 }
 
 .booking-time:hover,

@@ -6,7 +6,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-
+import AnimatedLogo from "./AnimatedLogo";
 export default function Header() {
   const router = useRouter();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -30,12 +30,19 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link href="/" className="site-brand" aria-label="Alexander Fotografía y Video, inicio" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark" aria-hidden="true">AF</span>
+        <Link
+          href="/"
+          className="site-brand"
+          aria-label="Alexander Fotografía y Video, inicio"
+          onClick={() => setMenuOpen(false)}
+        >
+          {/* <span className="brand-mark" aria-hidden="true">AF</span>
           <span>
             <span className="brand-name">ALEXANDER</span>
             <span className="brand-caption">Fotografía · Video</span>
-          </span>
+          </span> */}
+          {}
+          {<AnimatedLogo />}
         </Link>
 
         <button
@@ -50,18 +57,66 @@ export default function Header() {
           <span />
         </button>
 
-        <nav id="primary-navigation" className={`site-nav${menuOpen ? " is-open" : ""}`} aria-label="Navegación principal">
-          <Link href="/" className="nav-link" onClick={() => setMenuOpen(false)}>Inicio</Link>
-          <Link href="/catalog" className="nav-link" onClick={() => setMenuOpen(false)}>Galerías</Link>
+        <nav
+          id="primary-navigation"
+          className={`site-nav${menuOpen ? " is-open" : ""}`}
+          aria-label="Navegación principal"
+        >
+          <Link
+            href="/"
+            className="nav-link"
+            onClick={() => setMenuOpen(false)}
+          >
+            Inicio
+          </Link>
+          <Link
+            href="/catalog"
+            className="nav-link"
+            onClick={() => setMenuOpen(false)}
+          >
+            Galerías
+          </Link>
           {isLoggedIn && (
             <>
-              <Link href="/sessions" className="nav-link" onClick={() => setMenuOpen(false)}>Sesiones</Link>
-              <Link href="/agenda" className="nav-link" onClick={() => setMenuOpen(false)}>Agenda</Link>
-              <button type="button" onClick={handleLogout} className="nav-link-button">Cerrar sesión</button>
+              <Link
+                href="/sessions"
+                className="nav-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                Sesiones
+              </Link>
+              <Link
+                href="/agenda"
+                className="nav-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                Agenda
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="nav-link-button"
+              >
+                Cerrar sesión
+              </button>
             </>
           )}
-          {!isLoggedIn && <Link href="/login" className="nav-link" onClick={() => setMenuOpen(false)}>Acceso administrador</Link>}
-          <Link href="/reservar" className="nav-cta" onClick={() => setMenuOpen(false)}>Reservar sesión</Link>
+          {!isLoggedIn && (
+            <Link
+              href="/login"
+              className="nav-link"
+              onClick={() => setMenuOpen(false)}
+            >
+              Acceso administrador
+            </Link>
+          )}
+          <Link
+            href="/reservar"
+            className="nav-cta"
+            onClick={() => setMenuOpen(false)}
+          >
+            Reservar sesión
+          </Link>
         </nav>
       </div>
     </header>
